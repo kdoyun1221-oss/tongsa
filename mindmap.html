@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>통합사회 2단원 마인드맵</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3b5bdb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="통사 암기">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--sub:#64708a;--line:#d5dbe8;--root:#1d2433;--root-ink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#10131b;--card:#1a1f2b;--ink:#e8ecf5;--sub:#9aa5bd;--line:#3a4358;--root:#e8ecf5;--root-ink:#10131b}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic','Nanum Gothic',system-ui,sans-serif;display:flex;flex-direction:column;-webkit-text-size-adjust:100%}
+header{padding:12px 14px 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+h1{font-size:17px;margin:0}
+.tip{font-size:12px;color:var(--sub);width:100%;margin:0}
+.tools{display:flex;gap:6px}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:40px;cursor:pointer}
+#view{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line)}
+svg{display:block}
+.link{fill:none;stroke-width:2;opacity:.55}
+.node{cursor:pointer}
+.node text{font-size:13px;pointer-events:none}
+.tog{font-size:13px;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <h1>통합사회 2단원 마인드맵</h1>
+  <div class="tools"><a href="index.html" style="align-self:center;margin-right:6px;color:var(--ink);font-size:14px">← 문제</a>
+    <button id="zo" aria-label="축소">−</button>
+    <button id="zi" aria-label="확대">+</button>
+    <button id="ft">한눈에</button>
+    <button id="ea">모두 펼치기</button>
+    <button id="ca">접기</button>
+  </div>
+  <p class="tip">가지를 누르면 세부 내용이 펼쳐져요 · 가로 화면에서 더 크게 보여요</p>
+</header>
+<div id="view"><svg id="svg"></svg></div>
+
+<script>
+const T=['통합사회2\n2단원\n사회정의와\n불평등',[
+ ['정의의 의미',[
+  ['광의',[['올바른 도리'],['공정한 도리 (사회를 구성·유지)']]],
+  ['협의',[['재화·보상·처벌·사회적 대우에서 각자가 정당한 몫을 공정하게 받는 것']]],
+  ['정의의 여신상',[['저울: 엄격하고 공정한 판단 기준'],['칼: 정의를 실현하는 힘과 단호함'],['눈을 가린 띠: 공평성']]],
+  ['필요성',[
+    ['기본적 권리 보장',[['기본적 권리를 누리며 인간답게 살기 위해'],['불공정한 이익·권력 편중은 존엄성을 훼손']]],
+    ['사회 통합',[['공정한 갈등 처리 → 신뢰·협력 → 공동선'],['부정의 지속 → 불신·다툼 → 갈등·분열']]]]],
+  ['핵심 개념',[['공동선: 공동체가 추구하는 공동의 이익·가치'],['개인선: 개인의 이익·가치'],['사회적 가치: 재화·지위·기회 등 인간이 바라는 바를 충족해 주는 것']]]
+ ]],
+ ['사상가별 정의관',[
+  ['아리스토텔레스',[
+    ['일반적(보편적) 정의',[['공익 지향 법을 지키는 것 = 준법'],['준법=정의, 불법=부정의 (악법은 고려 X)']]],
+    ['부분적(특수적) 정의',[
+      ['분배적: 가치에 비례하여 사회적 가치를 공정하게 분배'],
+      ['교정적: 해를 끼쳤으면 보상·처벌, 부정의한 상태를 바로잡음']]],
+    ['『니코마코스 윤리학』']]],
+  ['플라톤',[['지혜(통치자)·용기(방위자)·절제가 조화 = 최고의 덕목'],['각자 타고난 성향에 맞는 직분을 다함'],['『국가』']]],
+  ['롤스',[['정의는 사회 제도의 제1덕목'],['효율적이어도 부정의하면 개혁·폐기'],['소수의 기본적 자유 침해는 정당화 불가'],['『정의론』']]],
+  ['맹자',[['의로움 [義]']]],
+  ['벤담',[['최대 다수의 최대 행복'],['양적 공리주의: 쾌락·고통의 양을 따짐']]]
+ ]],
+ ['교정적 정의와 형벌',[
+  ['칸트',[['응보주의'],['범죄를 저질렀기 때문에 처벌 (수단 아님)'],['동등성의 원리: 해악에 상응하는 형벌'],['사형 찬성'],['인간은 존엄한 존재, 타인의 수단 X']]],
+  ['베카리아',[['공리주의(예방주의)'],['재범 방지 + 일반 시민의 범죄 억제'],['사회적 유용성으로 정당성 판단'],['사형 반대: 종신 노역형이 더 효과적']]],
+  ['우리나라',[['1997년 12월 이후 사형 집행 없음'],['법률상 제도는 유지 → 실질적 사형 폐지 국가']]]
+ ]],
+ ['정의의 실질적 기준',[
+  ['업적',[['이미 이룬 성과·실적·기여 (예: 성과급, 수상 장학금)'],['장점: 성취 동기 자극, 생산성 향상'],['한계: 업적 비교 어려움, 약자에게 불리']]],
+  ['능력',[['육체적·정신적 능력, 자격·잠재력 (예: 자격증 소지자 우대)'],['장점: 능력 개발, 잠재력 실현'],['한계: 타고난 자질·부모 지위 등 우연적 조건']]],
+  ['필요',[['기본적 욕구 충족 우선 (예: 생계비·의료비, 장애인 교통비)'],['장점: 약자 보호, 불평등 완화'],['한계: 재원 한정, 합의 어려움, 성취동기 약화']]],
+  ['평등의 구분',[['기회의 평등: 출발선을 공정하게 → 능력·업적'],['결과의 평등: 도착점 격차를 줄이게 → 필요']]]
+ ]],
+ ['왈처의 다원적 분배',[
+  ['기본 주장',[['사회적 가치의 의미는 공동체의 역사·문화 속에서 형성'],['다원성을 무시하면 불평등한 사회'],['상이한 가치는 상이한 근거·절차·주체로 분배']]],
+  ['다원적 평등',[['한 영역의 가치가 다른 영역을 지배하면 폭정(전제)'],['각 영역 고유의 분배 기준을 존중']]],
+  ['영역별 분배 기준',[['사회 안전·의료 → 필요'],['화폐 → 자유 교환'],['기본 교육 → 엄격한 평등'],['고등 교육 → 시장과 공적'],['정치 권력 → 설득력과 민주주의']]],
+  ['『정의와 다원적 평등』']
+ ]],
+ ['자유주의 정의관',[
+  ['특징',[
+    ['개인의 자유와 권리 중시, 개인선 > 공동선'],
+    ['자연권을 지닌 독립적(무연고적) 자아, 이성으로 삶을 선택'],
+    ['국가는 권리 보호 수단, 가치 중립'],
+    ['소극적 자유(간섭 부재) 강조 · 적극적 자유(국가에 의한 자유)'],
+    ['한계: 이기주의, 정치적 무관심']]],
+  ['밀',[['해악의 원칙: 자유 제한의 근거는 타인에 대한 해악 방지뿐'],['자기 자신만 관련된 행위는 강제 간섭 불가'],['자유의 영역: 사상·표현·의견·결사, 삶의 설계'],['질적 공리주의: 쾌락의 질적 차이, 경험자의 선호로 판단'],['자유 = 장기적 행복의 조건 (진리 발견·개성 발달)'],['『자유론』']]],
+  ['롤스: 공정으로서의 정의',[
+    ['원초적 입장: 상호 무관심한 사람들의 가상적 합의'],
+    ['무지의 베일: 재능·지위·가치관을 알 수 없게 하는 장치'],
+    ['가장 불리한 처지를 고려해 동의'],
+    ['제1원칙: 평등한 자유의 원칙'],
+    ['제2원칙 ①: 공정한 기회균등의 원칙'],
+    ['제2원칙 ②: 차등의 원칙 (최소 수혜자에게 최대 이익)'],
+    ['우선순위: 1 > 2① > 2②']]],
+  ['노직: 소유 권리로서의 정의',[
+    ['개인의 자유·소유 권리 최우선, 배타적 권리'],
+    ['취득의 원칙 · 이전의 원칙 · 교정의 원칙'],
+    ['결과의 평등보다 과정의 정당성 중시'],
+    ['최소 국가론: 재분배를 위한 개입 반대'],
+    ['타고난 재능과 그 산출물에도 소유 권리'],
+    ['『아나키에서 유토피아로』']]],
+  ['롤스 vs 노직',[
+    ['공통: 자유·권리 중시, 소수 희생 비판, 일정한 불평등 인정'],
+    ['근거: 공정한 합의 vs 정당한 취득·이전'],
+    ['재능: 우연한 산물 vs 개인의 소유'],
+    ['국가: 재분배 인정 vs 최소 국가']]]
+ ]],
+ ['공동체주의 정의관',[
+  ['특징',[
+    ['공동체의 역사·문화·관계에 뿌리 (관계적 존재, 연고적 자아)'],
+    ['개인선보다 공동선, 책임·의무·신뢰·유대감'],
+    ['공동체는 좋은 삶의 기반, 덕목 함양'],
+    ['공동선 실현 = 정의 / 집단주의와는 구별']]],
+  ['매킨타이어',[['서사적 존재'],['유산과 책무를 물려받음'],['자유주의적 인간관 비판']]],
+  ['샌델',[['연고적 자아'],['정치·법의 가치 중립은 불가능'],['시민의 덕성']]],
+  ['왈처',[['역사·문화적 맥락 고려'],['다원적 정의 기준']]]
+ ]],
+ ['사회 쟁점 적용',[
+  ['과거의 노예제 배상',[['자유주의: 선택하지 않은 조상 행위에 책임 없음'],['공동체주의: 역사적 유산과 책무 → 배상 책임']]],
+  ['개발 제한 구역',[['자유주의: 재산권 침해 우려'],['공동체주의: 환경 보전·균형 발전 등 공동체 이익']]],
+  ['님비(NIMBY)',[['자유주의: 건강권·재산권, 자율적 선택'],['공동체주의: 지역 이기주의 경계, 책임 강조']]],
+  ['상속세',[['노직: 권리 침해'],['롤스: 최소 수혜자를 위한 납세 의무, 재분배 수단']]]
+ ]],
+ ['두 정의관의 조화',[
+  ['공통 목표',[['개인의 행복한 삶과 정의로운 사회'],['일방 적용보다 상호 보완']]],
+  ['권리와 의무',[['권리 ↔ 의무는 서로 전제']]],
+  ['사익과 공익',[['사익만: 공동체 기반 약화'],['공익만: 부당한 희생 강요']]],
+  ['실천 방안',[['제도적 보장 + 사회적 책무·공익 고려'],['예: 개발 제한 구역 환경 보전 + 토지 소유자 보상']]],
+  ['공유지의 비극',[['각자 이익만 극대화 → 공동 자원 고갈'],['공익을 고려한 규칙과 책임 필요']]]
+ ]]
+]];
+
+const HUES=[210,160,25,340,270,190,45,310,120];
+const FS=13, LH=18, PADX=12, PADY=8, GAP_X=34, GAP_Y=8, MAXW=15; // 줄당 최대 글자 폭(em 단위)
+let scale=1;
+
+function mk(a,d,b,i){
+  const n={text:a[0],kids:(a[1]||[]).map(k=>mk(k,d+1,b===null?null:b,0)),d,open:false};
+  return n;
+}
+const root=mk(T,0,null);
+root.kids.forEach((k,i)=>{(function setB(n){n.b=i;n.kids.forEach(setB)})(k)});
+root.b=-1;root.open=true;root.kids.forEach(k=>k.open=true);
+function setSide(n,v){n.s=v;n.kids.forEach(k=>setSide(k,v))}
+root.s=0;root.kids.forEach((k,i)=>setSide(k,i<5?1:-1));
+
+function cw(ch){return /[\u0000-\u007f]/.test(ch)?0.56:1}
+function wrap(t,max){
+  const out=[];
+  t.split('\n').forEach(seg=>{
+    let line='',w=0,lastSp=-1;
+    for(const ch of seg){
+      const c=cw(ch);
+      if(w+c>max&&line){
+        if(lastSp>0&&ch!==' '){out.push(line.slice(0,lastSp));line=line.slice(lastSp+1);w=[...line].reduce((s,x)=>s+cw(x),0);}
+        else{out.push(line);line='';w=0}
+        lastSp=-1;
+      }
+      if(ch===' '&&line)lastSp=line.length;
+      if(!(ch===' '&&!line)){line+=ch;w+=c}
+    }
+    if(line)out.push(line);
+  });
+  return out;
+}
+function measure(n){
+  n.lines=wrap(n.text,n.d===0?6:(n.d<=2?8:MAXW));
+  const tw=Math.max(...n.lines.map(l=>[...l].reduce((s,x)=>s+cw(x),0)));
+  n.w=Math.ceil(tw*FS)+PADX*2+(n.kids.length?14:0);
+  n.nh=n.lines.length*LH+PADY*2-4;
+  n.kids.forEach(measure);
+}
+function subH(n){
+  if(!n.open||!n.kids.length){n.sh=n.nh;return n.sh}
+  const t=n.kids.reduce((a,k)=>a+subH(k),0)+GAP_Y*(n.kids.length-1);
+  n.sh=Math.max(n.nh,t);return n.sh;
+}
+function depthW(n,arr){
+  arr[n.d]=Math.max(arr[n.d]||0,n.w);
+  if(n.open)n.kids.forEach(k=>depthW(k,arr));
+}
+function placeSide(n,top,xs){
+  n.x=n.s>0?xs[n.d]:xs[n.d]-n.w;n.y=top+n.sh/2;
+  if(n.open&&n.kids.length){
+    const tot=n.kids.reduce((a,k)=>a+k.sh,0)+GAP_Y*(n.kids.length-1);
+    let t=top+(n.sh-tot)/2;
+    n.kids.forEach(k=>{placeSide(k,t,xs);t+=k.sh+GAP_Y});
+  }
+}
+const col=(b,a)=>b<0?'var(--root)':`hsl(${HUES[b%HUES.length]} 58% ${a||42}%)`;
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+let LW=0,LH2=0;
+function draw(){
+  measure(root);
+  const R=root.kids.filter(k=>k.s>0),L=root.kids.filter(k=>k.s<0);
+  [...R,...L].forEach(subH);
+  const wR=[],wL=[];R.forEach(k=>depthW(k,wR));L.forEach(k=>depthW(k,wL));
+  const sum=k=>k.reduce((a,x)=>a+x.sh,0)+GAP_Y*Math.max(0,k.length-1);
+  const hR=sum(R),hL=sum(L);
+  const H=Math.max(hR,hL,root.nh)+32;
+  let leftExt=0;for(let d=1;d<wL.length;d++)leftExt+=(wL[d]||0)+GAP_X;
+  const rootX=16+leftExt;
+  root.x=rootX;root.y=H/2;
+  const xsR=[],xsL=[];
+  xsR[1]=rootX+root.w+GAP_X;for(let d=1;d<wR.length;d++)xsR[d+1]=xsR[d]+(wR[d]||0)+GAP_X;
+  xsL[1]=rootX-GAP_X;for(let d=1;d<wL.length;d++)xsL[d+1]=xsL[d]-(wL[d]||0)-GAP_X;
+  let t=(H-hR)/2;R.forEach(k=>{placeSide(k,t,xsR);t+=k.sh+GAP_Y});
+  t=(H-hL)/2;L.forEach(k=>{placeSide(k,t,xsL);t+=k.sh+GAP_Y});
+  let W=rootX+root.w+16;
+  for(let d=1;d<wR.length;d++)W=Math.max(W,xsR[d]+(wR[d]||0)+16);
+  LW=W;LH2=H;
+  const svg=$('svg');svg.innerHTML='';
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.setAttribute('width',W*scale);svg.setAttribute('height',H*scale);
+  const g=el('g',{},svg);
+  (function links(n){
+    if(!n.open)return;
+    n.kids.forEach(k=>{
+      const x1=k.s>0?n.x+n.w:n.x,x2=k.s>0?k.x:k.x+k.w,y1=n.y,y2=k.y,mx=(x1+x2)/2;
+      el('path',{class:'link',d:`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`,stroke:col(k.b,50)},g);
+      links(k);
+    });
+  })(root);
+  (function nodes(n){
+    const grp=el('g',{class:'node',transform:`translate(${n.x},${n.y-n.nh/2})`},g);
+    const c=col(n.b,45),solid=n.d<=1,hasTog=n.kids.length&&n.d>0;
+    const left=n.s<0;
+    el('rect',{width:n.w,height:n.nh,rx:10,
+      fill:solid?c:`color-mix(in srgb, ${c} 13%, var(--card))`,
+      stroke:solid?'none':c,'stroke-width':1.5},grp);
+    const tx=PADX+(left&&hasTog?14:0);
+    const tt=el('text',{fill:solid?(n.d===0?'var(--root-ink)':'#fff'):'var(--ink)','font-weight':n.d<=1?700:(n.kids.length?500:400)},grp);
+    n.lines.forEach((l,i)=>{
+      const sp=el('tspan',{x:n.d===0?n.w/2:tx,y:PADY+LH*i+FS-2},tt);sp.textContent=l;
+      if(n.d===0)sp.setAttribute('text-anchor','middle');
+    });
+    if(hasTog){
+      const cx=left?12:n.w-12,cy=n.nh/2;
+      el('circle',{cx,cy,r:8,fill:solid?'rgba(255,255,255,.28)':c},grp);
+      const tg=el('text',{x:cx,y:cy+5,'text-anchor':'middle',class:'tog',fill:'#fff'},grp);
+      tg.textContent=n.open?'−':'+';
+      grp.addEventListener('click',()=>{n.open=!n.open;draw()});
+    }
+    if(n.open)n.kids.forEach(nodes);
+  })(root);
+}
+function fit(){
+  const v=$('#view');
+  scale=Math.max(0.5,Math.min(v.clientWidth/LW,v.clientHeight/LH2,1.3));
+  draw();
+  v.scrollLeft=Math.max(0,(LW*scale-v.clientWidth)/2);v.scrollTop=0;
+}
+function $(s){return document.querySelector(s)}
+function setAll(n,v){n.open=v;n.kids.forEach(k=>setAll(k,v))}
+function setAll(n,v){n.open=v;n.kids.forEach(k=>setAll(k,v))}
+function reset(){setAll(root,false);root.open=true;root.kids.forEach(k=>k.open=true)}
+$('#ea').onclick=()=>{setAll(root,true);draw();fit()};
+$('#ca').onclick=()=>{reset();draw();fit()};
+$('#ft').onclick=fit;
+$('#zi').onclick=()=>{scale=Math.min(scale*1.2,2.4);draw()};
+$('#zo').onclick=()=>{scale=Math.max(scale/1.2,0.3);draw()};
+draw();fit();
+window.addEventListener('resize',()=>{if(LW)fit()});
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}</script>
+</body>
+</html>
